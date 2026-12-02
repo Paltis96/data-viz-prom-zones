@@ -1,5 +1,6 @@
 import competitor from "@/data/competitor.json";
 import prom from "@/data/prom.json";
+import mask from "@/data/kyiv-mask.json";
 
 export const dataStyle = {
     "sources": {
@@ -9,9 +10,23 @@ export const dataStyle = {
         }, "competitor": {
             "type": "geojson",
             "data": competitor,
+        }, "mask": {
+            "type": "geojson",
+            "data": mask,
         }
     },
     "layers": [
+        // Reverse mask: one flat tint over everything outside the Kyiv border,
+        // on top of the basemap and under the data.
+        {
+            id: "mask",
+            type: "fill",
+            source: "mask",
+            paint: {
+                "fill-color": "#000000",
+                "fill-opacity": 0.45,
+            },
+        },
         {
             id: "prom",
             type: "fill",
