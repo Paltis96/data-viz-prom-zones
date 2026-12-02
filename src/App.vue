@@ -1,11 +1,11 @@
 <template>
   <AppPreloader v-if="!loaded || failed" :failed="failed" />
-  <AppModal title="FAQ" v-if="showModal">
+  <AppModal title="Питання та відповіді" v-if="showModal">
     <template #default>
      <FAQ :data="q" />
     </template>
     <template #footer>
-      <AppButton @click="switchModal" label="Ok"> </AppButton>
+      <AppButton @click="switchModal" label="Закрити"> </AppButton>
     </template>
   </AppModal>
   <div

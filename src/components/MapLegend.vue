@@ -2,7 +2,7 @@
   <AppMapCard>
     <div class="flex justify-end items-center">
       <div class="w-full text-left text-md text-zinc-100">
-        Початкова ціна ₴/м2
+        Початкова ціна, ₴/м²
       </div>
       <slot></slot>
 

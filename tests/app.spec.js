@@ -75,8 +75,8 @@ test("zone card shows each value under its own label", async ({ page }) => {
     page.locator("span", { hasText: label }).locator("xpath=following-sibling::*[1]");
   await expect(field("Клас:")).toHaveText(ZONE.class);
   await expect(field("Квартир:")).toHaveText(grouped(ZONE.apartments));
-  await expect(field("Початкова ціна ₴/м2:")).toHaveText(grouped(ZONE.cost));
-  await expect(field("Потенціал діл млн ₴:")).toHaveText(
+  await expect(field("Початкова ціна, ₴/м²:")).toHaveText(grouped(ZONE.cost));
+  await expect(field("Потенціал, млн ₴:")).toHaveText(
     grouped(ZONE.money_amount_text)
   );
 });
@@ -97,7 +97,7 @@ test("FAQ opens with every question and closes", async ({ page }) => {
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   for (const item of faq) await expect(dialog.getByText(item.title)).toBeVisible();
-  await dialog.getByRole("button", { name: "Ok" }).click();
+  await dialog.getByRole("button", { name: "Закрити" }).click();
   await expect(dialog).toHaveCount(0);
 });
 
