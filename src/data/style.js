@@ -2,6 +2,11 @@
 import { dataStyle } from "./data-style";
 
 const url = "pmtiles://" + import.meta.env.BASE_URL + 'basemap.pmtiles'
+// Maki icon sheet served from public/sprites (built by `npm run icons`).
+// The icons are SDF, so every layer that uses one needs an "icon-color".
+const spriteUrl = new URL(import.meta.env.BASE_URL + 'sprites/maki', window.location.href).href
+// Noto Sans glyphs served from public/fonts. MapLibre fills in {fontstack} and {range} itself.
+const glyphsUrl = new URL(import.meta.env.BASE_URL, window.location.href).href + 'fonts/{fontstack}/{range}.pbf'
 
 export const style = {
     "version": 8,
@@ -3180,9 +3185,12 @@ export const style = {
             ],
             "layout": {
                 "symbol-placement": "line",
-                "icon-image": "arrow",
+                "icon-image": "triangle-11",
                 "icon-rotate": 90,
                 "symbol-spacing": 100
+            },
+            "paint": {
+                "icon-color": "#5c5c5c"
             }
         },
         {
@@ -9848,8 +9856,8 @@ export const style = {
                             ],
                             "yes"
                         ],
-                        "capital",
-                        "townspot"
+                        "star-11",
+                        "circle-11"
                     ],
                     8,
                     ""
@@ -11006,6 +11014,7 @@ export const style = {
                 "text-radial-offset": 0.3
             },
             "paint": {
+                "icon-color": "#999999",
                 "text-color": "#999999",
                 "text-halo-color": "#141414",
                 "text-halo-width": 1
@@ -11162,6 +11171,6 @@ export const style = {
         }, ...dataStyle.layers
 
     ],
-    "sprite": "https://protomaps.github.io/basemaps-assets/sprites/v4/black",
-    "glyphs": 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf'
+    "sprite": spriteUrl,
+    "glyphs": glyphsUrl
 }
