@@ -11,6 +11,7 @@ export const dataStyle = {
         "prom": {
             "type": "geojson",
             "data": prom,
+            "promoteId": "id",
         }, "competitor": {
             "type": "geojson",
             "data": competitor,

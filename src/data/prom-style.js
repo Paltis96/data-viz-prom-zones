@@ -36,6 +36,17 @@ const zoneOutline = {
     },
 };
 
+const zoneHover = {
+    id: "hover",
+    type: "line",
+    source: "prom",
+    paint: {
+        "line-color": "#ffffff",
+        "line-width": 3,
+        "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.7, 0],
+    },
+};
+
 const zoneHighlight = {
     id: "highlighted",
     type: "line",
@@ -47,4 +58,4 @@ const zoneHighlight = {
     filter: ["in", "id", ""],
 };
 
-export const promLayers = [zoneFill, zoneOutline, zoneHighlight];
+export const promLayers = [zoneFill, zoneOutline, zoneHover, zoneHighlight];

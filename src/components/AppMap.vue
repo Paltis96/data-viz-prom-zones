@@ -105,5 +105,23 @@ onMounted(() => {
 
     if (props.showCompetitors) showCompetitors(selectedFeature.value);
   });
+
+  let hoveredId = null;
+  const setHover = (id) => {
+    if (id === hoveredId) return;
+    if (hoveredId !== null)
+      map.value.setFeatureState({ source: "prom", id: hoveredId }, { hover: false });
+    if (id !== null)
+      map.value.setFeatureState({ source: "prom", id }, { hover: true });
+    hoveredId = id;
+  };
+  map.value.on("mousemove", "prom", (e) => {
+    map.value.getCanvas().style.cursor = "pointer";
+    setHover(e.features[0].id);
+  });
+  map.value.on("mouseleave", "prom", () => {
+    map.value.getCanvas().style.cursor = "";
+    setHover(null);
+  });
 });
 </script>
