@@ -12,7 +12,7 @@
     class="absolute z-10 bottom-0 md:bottom-5 md:left-5 flex flex-col md:gap-2 max-sm:w-full"
   >
     <MapInfo :data="mapInfo" @show-competitor="(e) => (competitor = e)" />
-    <MapLegend>
+    <MapLegend title="Початкова ціна, ₴/м²" :layer="zoneFill">
       <AppButton rounded small variant="neutral"  @click="switchModal">
         <LucideMessageCircleQuestion class="text-md" />
       </AppButton>
@@ -38,6 +38,7 @@ import LucideMessageCircleQuestion from "./components/icons/LucideMessageCircleQ
 import AppPreloader from "./components/AppPreloader.vue";
 import FAQ from "./components/FAQ.vue";
 import faq from "./data/faq.json";
+import { zoneFill } from "./data/prom-style";
 const mapInfo = ref(null);
 const competitor = ref(false);
 const showModal = ref(false);

@@ -2,7 +2,7 @@
   <div v-auto-animate v-for="(item, idx) in data" :key="idx" class="pb-4 px-2 w-full">
     <div
       @click="switchActivbe(idx)"
-      class="cursor-pointer flex items-center justify-between gap-1.5 px-4 py-2 bg-zinc-800 text-white"
+      class="cursor-pointer flex items-center justify-between gap-1.5 px-4 py-2 bg-surface-raised text-fg-strong"
     >
       <h2 class="md:text-lg font-medium">
         {{ item.title }}
@@ -30,7 +30,7 @@
       <p
         v-for="(descr, didx) in item.descr"
         :key="didx"
-        class="px-4 pt-4 text-sm md:text-md text-white"
+        class="px-4 pt-4 text-sm md:text-md text-fg-strong"
       >
         {{ descr }}
       </p>

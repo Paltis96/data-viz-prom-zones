@@ -1,26 +1,26 @@
 <template>
   <AppMapCard v-if="data">
-    <h2 class="text-xl text-zinc-100 font-bold mb-2">{{ data.street }}</h2>
-    <div class="w-full inline-flex gap-4 pt-2 pb-4 border-b-1 border-zinc-800">
+    <h2 class="text-xl text-fg font-bold mb-2">{{ data.street }}</h2>
+    <div class="w-full inline-flex gap-4 pt-2 pb-4 border-b-1 border-line">
       <div class="inline-flex gap-2 items-center">
-        <span class="text-zinc-300 text-sm">Клас:</span>
+        <span class="text-fg-muted text-sm">Клас:</span>
         <AppBadge :label="data.class" />
       </div>
       <div class="inline-flex gap-2 items-center">
-        <span class="text-zinc-300 text-sm">Квартир:</span>
+        <span class="text-fg-muted text-sm">Квартир:</span>
         <AppBadge :label="formatNum(data.apartments)" />
       </div>
     </div>
-    <div class="w-full flex gap-4 pt-2 pb-4 border-b-1 border-zinc-800">
+    <div class="w-full flex gap-4 pt-2 pb-4 border-b-1 border-line">
       <div class="flex flex-col gap-2 items-start w-full">
-        <span class="text-zinc-300 text-sm">Початкова ціна, ₴/м²:</span>
-        <span class="text-3xl font-bold text-blue-500">
+        <span class="text-fg-muted text-sm">Початкова ціна, ₴/м²:</span>
+        <span class="text-3xl font-bold text-value-price">
           {{ formatNum(data.cost) }}</span
         >
       </div>
       <div class="flex flex-col gap-2 items-start w-full">
-        <span class="text-zinc-300 text-sm">Потенціал, млн ₴:</span>
-        <span class="text-3xl font-bold text-emerald-500"
+        <span class="text-fg-muted text-sm">Потенціал, млн ₴:</span>
+        <span class="text-3xl font-bold text-value-potential"
           >{{ formatNum(data.money_amount_text) }}
         </span>
       </div>

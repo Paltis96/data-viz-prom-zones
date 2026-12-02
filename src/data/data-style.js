@@ -1,6 +1,10 @@
 import competitor from "@/data/competitor.json";
 import prom from "@/data/prom.json";
 import mask from "@/data/kyiv-mask.json";
+import { theme } from "@/theme";
+import { promLayers } from "./prom-style";
+
+const d = theme.data;
 
 export const dataStyle = {
     "sources": {
@@ -16,75 +20,16 @@ export const dataStyle = {
         }
     },
     "layers": [
-        // Reverse mask: one flat tint over everything outside the Kyiv border,
-        // on top of the basemap and under the data.
         {
             id: "mask",
             type: "fill",
             source: "mask",
             paint: {
-                "fill-color": "#000000",
-                "fill-opacity": 0.45,
+                "fill-color": d.mask,
+                "fill-opacity": d.maskOpacity,
             },
         },
-        {
-            id: "prom",
-            type: "fill",
-            source: "prom",
-            layout: {},
-            paint: {
-                "fill-color": [
-                    "interpolate",
-                    ["linear"],
-                    ["get", "price_promka_real"],
-                    15000,
-                    ["to-color", "#ffff00"],
-                    40000,
-                    ["to-color", "#ff7200"],
-                    60000,
-                    ["to-color", "#ff0000"],
-                    80000,
-                    ["to-color", "#C70050"],
-                    100000,
-                    ["to-color", "#B80FAE"],
-                ],
-                "fill-opacity": 0.25,
-            },
-        }, {
-            id: "outline",
-            type: "line",
-            source: "prom",
-            layout: {},
-            paint: {
-                "line-color": [
-                    "interpolate",
-                    ["linear"],
-                    ["get", "price_promka_real"],
-                    15000,
-                    ["to-color", "#ffff00"],
-                    40000,
-                    ["to-color", "#ff7200"],
-                    60000,
-                    ["to-color", "#ff0000"],
-                    80000,
-                    ["to-color", "#C70050"],
-                    100000,
-                    ["to-color", "#B80FAE"],
-                ],
-                "line-width": 2,
-            },
-        },
-        {
-            id: "highlighted",
-            type: "line",
-            source: "prom",
-            paint: {
-                "line-color": "#08a0f7",
-                "line-width": 4,
-            },
-
-            filter: ["in", "id", ""],
-        },
+        ...promLayers,
         {
             id: "competitor-layer",
             type: "circle",
@@ -92,8 +37,8 @@ export const dataStyle = {
             paint: {
                 "circle-radius": ["get", "size"],
                 "circle-stroke-width": 4,
-                "circle-color": "#21E18A",
-                "circle-stroke-color": "rgba(34, 176, 125, .45)",
+                "circle-color": d.competitor,
+                "circle-stroke-color": d.competitorStroke,
             },
             filter: ["in", "promka_id", ""],
         },
@@ -121,7 +66,7 @@ export const dataStyle = {
             },
             paint: {
                 "text-halo-blur": 5,
-                "text-color": "#f2f2f2",
+                "text-color": d.competitorLabel,
             },
             filter: ["in", "promka_id", ""],
         }

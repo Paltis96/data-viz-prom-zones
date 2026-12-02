@@ -1,13 +1,13 @@
 <template>
-  <div class="fixed inset-0 z-50 grid place-content-center bg-zinc-900/90 backdrop-blur-lg p-4">
+  <div class="fixed inset-0 z-50 grid place-content-center bg-surface/90 backdrop-blur-lg p-4">
     <span v-if="!failed" class="loader"></span>
-    <div v-else class="max-w-sm text-center text-zinc-100" role="alert">
+    <div v-else class="max-w-sm text-center text-fg" role="alert">
       <p class="text-lg font-medium">Не вдалося завантажити карту</p>
-      <p class="mt-2 text-sm text-zinc-400">
+      <p class="mt-2 text-sm text-fg-subtle">
         Перевірте з'єднання та спробуйте ще раз.
       </p>
       <button
-        class="mt-4 rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+        class="mt-4 rounded-md bg-accent px-3.5 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover"
         @click="reload"
       >
         Оновити сторінку
@@ -29,17 +29,17 @@ function reload() {
   position: relative;
   width: 48px;
   height: 48px;
-  background: #4f39f6;
+  background: var(--ui-accent);
   transform: rotateX(65deg) rotate(45deg);
   /* transform: perspective(200px) rotateX(65deg) rotate(45deg); */
-  color: #fff;
+  color: var(--ui-on-accent);
   animation: layers1 1s linear infinite alternate;
 }
 .loader:after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.7);
+  background: color-mix(in srgb, var(--ui-on-accent) 70%, transparent);
   animation: layerTr 1s linear infinite alternate;
 }
 
