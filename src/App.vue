@@ -1,5 +1,5 @@
 <template>
-  <AppPreloader v-if="!loaded" />
+  <AppPreloader v-if="!loaded || failed" :failed="failed" />
   <AppModal title="FAQ" v-if="showModal">
     <template #default>
      <FAQ :data="q" />
@@ -21,6 +21,7 @@
   <AppMap
     @click-feature="(e) => (mapInfo = e)"
     @loaded="loaded = true"
+    @failed="failed = true"
     :show-competitors="competitor"
   />
 </template>
@@ -41,6 +42,7 @@ const mapInfo = ref(null);
 const competitor = ref(false);
 const showModal = ref(false);
 const loaded = ref(false);
+const failed = ref(false);
 function switchModal() {
   showModal.value = !showModal.value;
 }
