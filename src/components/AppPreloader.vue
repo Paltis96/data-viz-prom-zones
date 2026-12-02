@@ -1,10 +1,28 @@
 <template>
   <div class="fixed inset-0 z-50 grid place-content-center bg-zinc-900/90 backdrop-blur-lg p-4">
-    <span class="loader"></span>
+    <span v-if="!failed" class="loader"></span>
+    <div v-else class="max-w-sm text-center text-zinc-100" role="alert">
+      <p class="text-lg font-medium">Не вдалося завантажити карту</p>
+      <p class="mt-2 text-sm text-zinc-400">
+        Перевірте з'єднання та спробуйте ще раз.
+      </p>
+      <button
+        class="mt-4 rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+        @click="reload"
+      >
+        Оновити сторінку
+      </button>
+    </div>
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+defineProps({ failed: { type: Boolean, default: false } });
+
+function reload() {
+  window.location.reload();
+}
+</script>
 
 <style scoped>
 .loader {

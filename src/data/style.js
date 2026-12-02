@@ -8870,6 +8870,8 @@ export const style = {
         ...dataStyle.layers
 
     ],
-    "sprite": spriteUrl,
+    // Icon sheet is off: no layer draws an icon at the map's zooms (10-15), so loading it
+    // only cost a download. Uncomment when a layer with "icon-image" is added.
+    // "sprite": spriteUrl,
     "glyphs": glyphsUrl
 }
