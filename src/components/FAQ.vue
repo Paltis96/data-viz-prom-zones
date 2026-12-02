@@ -8,23 +8,8 @@
         {{ item.title }}
       </h2>
 
-      <svg
-        class="block size-5 shrink-0 group-open:hidden"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          :d="[
-            activeItem != idx
-              ? 'M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z'
-              : 'M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z',
-          ]"
-        />
-      </svg>
+      <IconPlusCircle v-if="activeItem != idx" class="block size-5 shrink-0" />
+      <IconMinusCircle v-else class="block size-5 shrink-0" />
     </div>
     <div v-if="activeItem == idx">
       <p
@@ -40,6 +25,8 @@
 
 <script setup>
 import { ref } from "vue";
+import IconPlusCircle from "./icons/IconPlusCircle.vue";
+import IconMinusCircle from "./icons/IconMinusCircle.vue";
 defineProps(["data"]);
 
 const activeItem = ref(-1);
