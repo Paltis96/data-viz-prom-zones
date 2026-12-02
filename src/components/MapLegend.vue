@@ -1,30 +1,51 @@
 <template>
   <AppMapCard>
     <div class="flex justify-end items-center">
-      <div class="w-full text-left text-md text-zinc-100">
-        Початкова ціна, ₴/м²
-      </div>
+      <div class="w-full text-left text-md text-fg">{{ title }}</div>
       <slot></slot>
-
     </div>
+
     <div class="flex flex-col w-full gap-2 mt-4">
-      <div class="w-full h-3 rounded-full bg-gradient-legend"></div>
-      <div class="flex w-full text-sm text-zinc-100">
-        <div class="">15 000</div>
-        <div class="flex flex-1 justify-center">55 000</div>
-        <div class="">95 000</div>
+      <div class="flex h-3 gap-0.5 overflow-hidden rounded-full">
+        <div
+          v-for="(stop, i) in stops.slice(0, -1)"
+          :key="i"
+          class="flex-1"
+          :style="{
+            background: `linear-gradient(90deg, ${stop.color}, ${stops[i + 1].color})`,
+          }"
+        ></div>
+      </div>
+
+      <div class="flex h-5 gap-0.5 text-sm text-fg">
+        <div v-for="(stop, i) in stops.slice(1, -1)" :key="i" class="relative flex-1">
+          <span class="absolute left-full translate-x-[calc(-50%+1px)] whitespace-nowrap">
+            {{ stop.value.toLocaleString("uk-UA") }}
+          </span>
+        </div>
+        <div class="flex-1"></div>
       </div>
     </div>
   </AppMapCard>
 </template>
 
 <script setup>
-
+import { computed } from "vue";
 import AppMapCard from "./MapCard.vue";
-</script>
 
-<style scoped>
-.bg-gradient-legend {
-  background: linear-gradient(0.25turn, #ffff00, #ff0000, #b80fae);
-}
-</style>
+const props = defineProps({
+  title: { type: String, required: true },
+  layer: { type: Object, required: true },
+});
+
+// fill-color is ["interpolate", ["linear"], input, value, colour, value, colour, ...]
+const stops = computed(() => {
+  const pairs = props.layer.paint["fill-color"].slice(3);
+  const out = [];
+  for (let i = 0; i < pairs.length; i += 2) {
+    const color = pairs[i + 1];
+    out.push({ value: pairs[i], color: Array.isArray(color) ? color[1] : color });
+  }
+  return out;
+});
+</script>

@@ -18,17 +18,6 @@ npm run build      # production build in dist/
 npm run preview    # serve the production build
 ```
 
-## Test
-
-```sh
-npx playwright install chromium   # once
-npm test
-```
-
-The tests build the app and check, on a desktop and a phone viewport, that it loads
-from local files only, that the zone card shows the right values, that competitors and
-the FAQ work, and that a message appears if the basemap file cannot be read.
-
 ## What is where
 
 | Path | Contents |
@@ -37,8 +26,11 @@ the FAQ work, and that a message appears if the basemap file cannot be read.
 | `src/data/competitor.json` | competing residential projects, linked to zones by `promka_id` |
 | `src/data/kyiv-mask.json` | everything outside the Kyiv border, drawn as a dark tint |
 | `src/data/faq.json` | FAQ texts |
-| `src/data/style.js` | basemap style (dark Protomaps style, reduced to the layers these tiles use) |
-| `src/data/data-style.js` | sources and layers for the mask, zones and competitors |
+| `src/theme.js` | the colour theme: which basemap style file to use, plus the mask, competitor and interface colours |
+| `src/data/basemap-dark.json` | basemap layers as a plain MapLibre style (dark Protomaps style, reduced to the layers these tiles use) |
+| `src/data/style.js` | puts the map style together: tile source, basemap layers, data layers, fonts |
+| `src/data/prom-style.js` | MapLibre layers for the zones, including the price colour ramp |
+| `src/data/data-style.js` | sources and the remaining layers: mask and competitors |
 | `public/basemap.pmtiles` | basemap tiles for Kyiv, zooms 10–13 |
 | `public/fonts/` | Noto Sans glyphs, only the character ranges the labels use |
 | `public/sprites/` | Maki icon sheet, built by `npm run icons` (not loaded until a layer uses an icon) |

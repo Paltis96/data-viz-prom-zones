@@ -1,6 +1,6 @@
 <template>
   <button
-    class="transition-all inline-flex gap-2 items-center rounded  text-sm font-medium text-white"
+    class="transition-all inline-flex gap-2 items-center rounded  text-sm font-medium text-on-accent"
     :class="
       [colorClass[variant]],
       block ? 'w-full justify-center' : '',
@@ -25,7 +25,7 @@ const props = defineProps({
 });
 
 const colorClass = {
-  neutral: "bg-gray-500/20 hover:bg-gray-500/40",
-  main: "bg-indigo-600 hover:bg-indigo-700",
+  neutral: "bg-neutral/20 hover:bg-neutral/40",
+  main: "bg-accent hover:bg-accent-hover",
 };
 </script>

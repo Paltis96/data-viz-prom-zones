@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "icons": "bash scripts/build-icon-sprite.sh",
-    "test": "playwright test"
+    "icons": "bash scripts/build-icon-sprite.sh"
   },
   "dependencies": {
     "@formkit/auto-animate": "^0.8.2",
@@ -21,7 +20,6 @@
   },
   "devDependencies": {
     "@elastic/maki": "6.3.0",
-    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-vue": "^6.0.0",
     "vite": "^7.3.8",
     "vite-plugin-vue-devtools": "^7.7.7"

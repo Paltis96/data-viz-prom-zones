@@ -16,7 +16,6 @@ const container = ref(null);
 const map = shallowRef(null);
 const selectedFeature = ref(null);
 
-// metadata: true passes the tile file's own attribution (© OpenStreetMap) to the map
 let protocol = new Protocol({ metadata: true });
 
 addProtocol("pmtiles", protocol.tile);
@@ -78,9 +77,6 @@ onMounted(() => {
       ],
     })
   );
-  // Tell the app when the map cannot be shown: the basemap file cannot be
-  // read (missing file, or a host without range requests), or the map has
-  // still not loaded after 30 seconds.
   let loaded = false;
   const slowTimer = setTimeout(() => !loaded && emit("failed"), 30000);
   map.value.on("error", (e) => {
