@@ -1,7 +1,7 @@
 # Kyiv industrial zones map
 
 An interactive map of 104 industrial zones in Kyiv and their potential for redevelopment
-into housing. The interface is in Ukrainian.
+into housing.
 
 Built with Vue 3, Vite, Tailwind CSS and MapLibre GL JS.
 
