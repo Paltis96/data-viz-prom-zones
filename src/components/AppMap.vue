@@ -52,12 +52,13 @@ function clearSelection() {
   selectedFeature.value = null;
   emit("clickFeature", null);
 }
+defineExpose({ clearSelection });
 
 function calcShift() {
   let h = 0;
   if (width.value <= 768) {
     const bounds = map.value.getBounds();
-    h = (bounds.getNorth() - bounds.getSouth()) / 4;
+    h = (bounds.getNorth() - bounds.getSouth()) /4;
   }
   return h;
 }
@@ -94,12 +95,6 @@ onMounted(() => {
         [30.11529, 50.16268],
         [30.95087, 50.65882],
       ],
-      // disable 3D
-      pitch: 0,
-      maxPitch: 0,
-      bearing: 0,
-      dragRotate: false,
-      pitchWithRotate: false
     })
   );
   let loaded = false;
