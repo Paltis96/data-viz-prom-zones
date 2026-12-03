@@ -10,7 +10,6 @@
     "icons": "bash scripts/build-icon-sprite.sh"
   },
   "dependencies": {
-    "@formkit/auto-animate": "^0.8.2",
     "@tailwindcss/vite": "^4.1.11",
     "@vueuse/core": "^13.5.0",
     "maplibre-gl": "^5.6.1",
