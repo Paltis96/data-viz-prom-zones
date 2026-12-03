@@ -33,7 +33,7 @@ npm run preview    # serve the production build
 | `src/data/data-style.js` | sources and the remaining layers: mask and competitors |
 | `public/basemap.pmtiles` | basemap tiles for Kyiv, zooms 10–13 |
 | `public/fonts/` | Noto Sans glyphs, only the character ranges the labels use |
-| `public/sprites/` | Maki icon sheet, built by `npm run icons` (not loaded until a layer uses an icon) |
+| `public/sprites/` | Maki icon sheet, built by `npm run icons`. Not referenced by the style; set `sprite` in `style.js` when a layer needs an icon |
 
 The basemap file is trimmed to what the style draws and clipped to the Kyiv border:
 outside the city only land, water and natural land cover remain. If the basemap or

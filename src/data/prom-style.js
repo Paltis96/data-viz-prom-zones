@@ -2,15 +2,15 @@ export const priceColor = [
     "interpolate",
     ["linear"],
     ["get", "price_promka_real"],
-    20000,
+    15000,
     ["to-color", "#ffff00"],
-    40000,
+    35000,
     ["to-color", "#ff7200"],
-    60000,
+    55000,
     ["to-color", "#ff0000"],
-    80000,
+    75000,
     ["to-color", "#C70050"],
-    100000,
+    95000,
     ["to-color", "#B80FAE"],
 ];
 
@@ -43,7 +43,7 @@ const zoneHover = {
     paint: {
         "line-color": "#ffffff",
         "line-width": 3,
-        "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.7, 0],
+        "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0],
     },
 };
 

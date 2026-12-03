@@ -11,7 +11,7 @@ import { useWindowSize } from "@vueuse/core";
 
 const { width, height } = useWindowSize();
 const emit = defineEmits(["clickFeature", "loaded", "failed"]);
-const props = defineProps(["showCompetitors"]);
+const props = defineProps(["showCompetitors", "filter"]);
 const container = ref(null);
 const map = shallowRef(null);
 const selectedFeature = ref(null);
@@ -46,6 +46,13 @@ function hideCompetitors() {
     .setFilter("competitor-symbol", ["in", "promka_id", ""]);
 }
 
+function clearSelection() {
+  hideCompetitors();
+  map.value.setFilter("highlighted", ["in", "id", ""]);
+  selectedFeature.value = null;
+  emit("clickFeature", null);
+}
+
 function calcShift() {
   let h = 0;
   if (width.value <= 768) {
@@ -60,6 +67,18 @@ watch(
   (newVal) => {
     if (newVal) showCompetitors(selectedFeature.value);
     else hideCompetitors();
+  }
+);
+watch(
+  () => props.filter,
+  (filter) => {
+    for (const id of ["prom", "outline", "hover"]) map.value.setFilter(id, filter);
+
+    const selected = selectedFeature.value;
+    const stillShown =
+      selected &&
+      map.value.querySourceFeatures("prom", { filter }).some((f) => f.id === selected.id);
+    if (selected && !stillShown) clearSelection();
   }
 );
 onMounted(() => {
@@ -87,13 +106,7 @@ onMounted(() => {
     clearTimeout(slowTimer);
     emit("loaded");
   });
-  map.value.on("click", () => {
-    hideCompetitors();
-    map.value.setFilter("highlighted", ["in", "id", ""]);
-
-    selectedFeature.value = null;
-    emit("clickFeature", selectedFeature.value);
-  });
+  map.value.on("click", clearSelection);
   map.value.on("click", "prom", (e) => {
     let feature = e.features[0];
     zoomTo(feature);

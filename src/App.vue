@@ -12,7 +12,11 @@
     class="absolute z-10 bottom-0 md:bottom-5 md:left-5 flex flex-col md:gap-2 max-sm:w-full"
   >
     <MapInfo :data="mapInfo" @show-competitor="(e) => (competitor = e)" />
-    <MapLegend title="Початкова ціна, ₴/м²" :layer="zoneFill">
+    <MapLegend
+      title="Початкова ціна, ₴/м²"
+      :layer="zoneFill"
+      @filter="(e) => (priceFilter = e)"
+    >
       <AppButton rounded small variant="neutral"  @click="switchModal">
         <LucideMessageCircleQuestion class="text-md" />
       </AppButton>
@@ -23,6 +27,7 @@
     @loaded="loaded = true"
     @failed="failed = true"
     :show-competitors="competitor"
+    :filter="priceFilter"
   />
 </template>
 
@@ -41,6 +46,7 @@ import faq from "./data/faq.json";
 import { zoneFill } from "./data/prom-style";
 const mapInfo = ref(null);
 const competitor = ref(false);
+const priceFilter = ref(null);
 const showModal = ref(false);
 const loaded = ref(false);
 const failed = ref(false);
